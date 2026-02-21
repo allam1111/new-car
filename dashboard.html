@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Exotic Cars Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-text">EXOTIC<span class="accent">CARS</span></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active"><i data-lucide="layout-dashboard"></i> Overview</a>
+                <a href="#" class="nav-item"><i data-lucide="car"></i> Inventory</a>
+                <a href="#" class="nav-item"><i data-lucide="users"></i> Customers</a>
+                <a href="#" class="nav-item"><i data-lucide="settings"></i> Settings</a>
+                <a href="index.html" class="nav-item exit"><i data-lucide="log-out"></i> Back to Site</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <header class="dashboard-topbar">
+                <h1>Dashboard <span class="accent">Overview</span></h1>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <section class="dashboard-stats">
+                <div class="stat-card">
+                    <i data-lucide="trending-up"></i>
+                    <div class="stat-info">
+                        <span class="label">Monthly Sales</span>
+                        <span class="value">$2.4M</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="car"></i>
+                    <div class="stat-info">
+                        <span class="label">Total Cars</span>
+                        <span class="value">48</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="eye"></i>
+                    <div class="stat-info">
+                        <span class="label">Site Visitors</span>
+                        <span class="value">12.5k</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="inventory-management">
+                <div class="section-header">
+                    <h2>Manage <span class="accent">Inventory</span></h2>
+                    <button class="btn btn-primary" id="add-car-btn"><i data-lucide="plus"></i> Add New Car</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Car Model</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-inventory-rows">
+                            <!-- Rows will be injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for adding/editing -->
+    <div id="car-modal" class="modal">
+        <div class="modal-content">
+            <h2>Add New <span class="accent">Vehicle</span></h2>
+            <form id="car-form">
+                <div class="form-group">
+                    <label>Car Name</label>
+                    <input type="text" id="car-name" required placeholder="e.g. Ferrari SF90">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="text" id="car-price" required placeholder="$0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="car-category">
+                            <option value="Exotic">Exotic</option>
+                            <option value="Luxury">Luxury</option>
+                            <option value="Sport">Sport</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Vehicle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
